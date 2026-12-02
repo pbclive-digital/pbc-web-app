@@ -17,6 +17,12 @@ object DashboardPath {
     )
 
     @Serializable
+    @SerialName("${ROUTE}/widget/events")
+    data class DashboardEventsWidget(
+        val backgroundMode: String
+    )
+
+    @Serializable
     @SerialName("${ROUTE}/privacy-policy")
     object PrivacyPolicy
 

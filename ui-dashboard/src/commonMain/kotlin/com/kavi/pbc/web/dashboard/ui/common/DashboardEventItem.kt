@@ -33,6 +33,7 @@ import coil3.request.crossfade
 import com.kavi.pbc.web.common.ui.theme.LocalThemeAdditionalColors
 import com.kavi.pbc.web.common.ui.theme.PBCFontFamily
 import com.kavi.pbc.web.data.event.Event
+import com.kavi.pbc.web.parent.navigation.EventPath
 import org.jetbrains.compose.resources.painterResource
 import pbcwebapp.ui_dashboard.generated.resources.Res
 import pbcwebapp.ui_dashboard.generated.resources.dashboard_image_pbc

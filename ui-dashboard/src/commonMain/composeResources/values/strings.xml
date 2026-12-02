@@ -28,4 +28,7 @@
     <string name="dashboard_label_privacy_policy">Privacy Policy</string>
     <string name="dashboard_label_privacy_policy_last_updated">Last updated on</string>
     <string name="dashboard_phrase_privacy_policy">The Pittsburgh Buddhist Center ("we," "our," or "us") operates the Pittsburgh Buddhist Center web application and upcoming mobile applications (collectively, the "Service"). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our web application, mobile applications, and related services.</string>
+
+    <string name="dashboard_label_widget_event">Upcoming or Recent Events</string>
+    <string name="dashboard_phrase_widget_event">Following are the events / programs that Pittsburgh Buddhist Center is organizing or participate in the future or recent past. You all are welcome to take part of these future events or check out the information of recent past events.</string>
 </resources>

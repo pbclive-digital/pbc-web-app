@@ -91,9 +91,6 @@ fun EventListUI(navController: NavController) {
 
 @Composable
 private fun EventListPhoneUI(viewModel: EventListViewModel, navController: NavController, maxWidth: Dp) {
-    val upcomingEventList by viewModel.upcomingEventList.collectAsState()
-    val recurringEventList by viewModel.recurringEventList.collectAsState()
-    val pastEventList by viewModel.pastEventList.collectAsState()
 
     LaunchedEffect(Unit) {
         viewModel.fetchUpcomingEvents()
@@ -106,33 +103,7 @@ private fun EventListPhoneUI(viewModel: EventListViewModel, navController: NavCo
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
     ) {
-        Text(
-            modifier = Modifier
-                .padding(start = 8.dp, top = 12.dp, bottom = 12.dp),
-            text = stringResource(Res.string.event_label_upcoming),
-            textAlign = TextAlign.Justify,
-            fontWeight = FontWeight.Bold,
-            fontFamily = PBCFontFamily,
-            fontSize = 22.sp
-        )
-
-        Row (
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            upcomingEventList.forEach { event ->
-                EventItem(screenMaxWidth = maxWidth, event = event, onClick = {
-                    /**
-                     * Alternative way to do the same navigation as a path
-                     * navController.navigate("event/event-selected/${event.id}")
-                     */
-                    navController.navigate(EventPath.EventDetails(eventId = event.id!!))
-                })
-            }
-        }
+        PhoneUpcomingEvents(viewModel = viewModel, navController = navController, maxWidth = maxWidth)
 
         Spacer(modifier = Modifier.height(10.dp))
 
@@ -143,38 +114,7 @@ private fun EventListPhoneUI(viewModel: EventListViewModel, navController: NavCo
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        Text(
-            modifier = Modifier
-                .padding(start = 8.dp, top = 12.dp, bottom = 12.dp),
-            text = stringResource(Res.string.event_label_recurring),
-            textAlign = TextAlign.Justify,
-            fontWeight = FontWeight.Bold,
-            fontFamily = PBCFontFamily,
-            fontSize = 22.sp
-        )
-
-        Row (
-            modifier = Modifier.padding(start = 8.dp, end = 8.dp)
-        ) {
-            Column {
-                recurringEventList.forEachIndexed { index, event ->
-                    RecurringEventListItem(event = event) {
-                        /**
-                         * Alternative way to do the same navigation as a path
-                         * navController.navigate("event/event-selected/${event.id}")
-                         */
-                        navController.navigate(EventPath.EventDetails(eventId = event.id!!))
-                    }
-                    if (index < recurringEventList.lastIndex) {
-                        HorizontalDivider(
-                            modifier = Modifier.fillMaxWidth(),
-                            thickness = 1.dp,
-                            color = Color.LightGray
-                        )
-                    }
-                }
-            }
-        }
+        PhoneRecurringEvents(viewModel = viewModel, navController = navController)
 
         Spacer(modifier = Modifier.height(10.dp))
 
@@ -185,39 +125,7 @@ private fun EventListPhoneUI(viewModel: EventListViewModel, navController: NavCo
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        Text(
-            modifier = Modifier
-                .padding(start = 8.dp, top = 12.dp, bottom = 12.dp),
-            text = stringResource(Res.string.event_label_past),
-            textAlign = TextAlign.Justify,
-            fontWeight = FontWeight.Bold,
-            fontFamily = PBCFontFamily,
-            fontSize = 22.sp
-        )
-
-        Row (
-            modifier = Modifier.height(600.dp)
-        ) {
-            val columCount = when (UIUtil.screenType(maxWidth)) {
-                ScreenType.PHONE -> 1
-                ScreenType.TABLET -> 2
-                ScreenType.COMPUTER -> 3
-            }
-
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(columCount),
-            ) {
-                items(pastEventList) { event ->
-                    EventListItem(event = event) {
-                        /**
-                         * Alternative way to do the same navigation as a path
-                         * navController.navigate("event/event-selected/${event.id}")
-                         */
-                        navController.navigate(EventPath.EventDetails(eventId = event.id!!))
-                    }
-                }
-            }
-        }
+        PhonePastEvents(viewModel = viewModel, navController = navController, maxWidth = maxWidth)
     }
 }
 
@@ -280,7 +188,7 @@ private fun EventListWebUI(viewModel: EventListViewModel, navController: NavCont
 }
 
 @Composable
-private fun WebUpcomingEvents(
+fun WebUpcomingEvents(
     modifier: Modifier = Modifier,
     navController: NavController,
     viewModel: EventListViewModel,
@@ -350,7 +258,7 @@ private fun WebUpcomingEvents(
 }
 
 @Composable
-private fun WebRecurringEvents(
+fun WebRecurringEvents(
     modifier: Modifier = Modifier,
     navController: NavController,
     viewModel: EventListViewModel
@@ -430,7 +338,7 @@ private fun WebRecurringEvents(
 }
 
 @Composable
-private fun WebPastEvents(
+fun WebPastEvents(
     modifier: Modifier = Modifier,
     navController: NavController,
     viewModel: EventListViewModel
@@ -494,6 +402,133 @@ private fun WebPastEvents(
             thickness = 2.dp,
             color = Color.LightGray
         )
+    }
+}
+
+@Composable
+fun PhoneUpcomingEvents(
+    viewModel: EventListViewModel,
+    navController: NavController,
+    maxWidth: Dp
+) {
+    val upcomingEventList by viewModel.upcomingEventList.collectAsState()
+
+    Column {
+        Text(
+            modifier = Modifier
+                .padding(start = 8.dp, top = 12.dp, bottom = 12.dp),
+            text = stringResource(Res.string.event_label_upcoming),
+            textAlign = TextAlign.Justify,
+            fontWeight = FontWeight.Bold,
+            fontFamily = PBCFontFamily,
+            fontSize = 22.sp
+        )
+
+        Row (
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            upcomingEventList.forEach { event ->
+                EventItem(screenMaxWidth = maxWidth, event = event, onClick = {
+                    /**
+                     * Alternative way to do the same navigation as a path
+                     * navController.navigate("event/event-selected/${event.id}")
+                     */
+                    navController.navigate(EventPath.EventDetails(eventId = event.id!!))
+                })
+            }
+        }
+    }
+}
+
+@Composable
+fun PhoneRecurringEvents(
+    viewModel: EventListViewModel,
+    navController: NavController
+) {
+    val recurringEventList by viewModel.recurringEventList.collectAsState()
+
+    Column {
+        Text(
+            modifier = Modifier
+                .padding(start = 8.dp, top = 12.dp, bottom = 12.dp),
+            text = stringResource(Res.string.event_label_recurring),
+            textAlign = TextAlign.Justify,
+            fontWeight = FontWeight.Bold,
+            fontFamily = PBCFontFamily,
+            fontSize = 22.sp
+        )
+
+        Row (
+            modifier = Modifier.padding(start = 8.dp, end = 8.dp)
+        ) {
+            Column {
+                recurringEventList.forEachIndexed { index, event ->
+                    RecurringEventListItem(event = event) {
+                        /**
+                         * Alternative way to do the same navigation as a path
+                         * navController.navigate("event/event-selected/${event.id}")
+                         */
+                        navController.navigate(EventPath.EventDetails(eventId = event.id!!))
+                    }
+                    if (index < recurringEventList.lastIndex) {
+                        HorizontalDivider(
+                            modifier = Modifier.fillMaxWidth(),
+                            thickness = 1.dp,
+                            color = Color.LightGray
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun PhonePastEvents(
+    viewModel: EventListViewModel,
+    navController: NavController,
+    maxWidth: Dp
+) {
+    val pastEventList by viewModel.pastEventList.collectAsState()
+
+    Column {
+        Text(
+            modifier = Modifier
+                .padding(start = 8.dp, top = 12.dp, bottom = 12.dp),
+            text = stringResource(Res.string.event_label_past),
+            textAlign = TextAlign.Justify,
+            fontWeight = FontWeight.Bold,
+            fontFamily = PBCFontFamily,
+            fontSize = 22.sp
+        )
+
+        Row (
+            modifier = Modifier.height(600.dp)
+        ) {
+            val columCount = when (UIUtil.screenType(maxWidth)) {
+                ScreenType.PHONE -> 1
+                ScreenType.TABLET -> 2
+                ScreenType.COMPUTER -> 3
+            }
+
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(columCount),
+            ) {
+                items(pastEventList) { event ->
+                    EventListItem(event = event) {
+                        /**
+                         * Alternative way to do the same navigation as a path
+                         * navController.navigate("event/event-selected/${event.id}")
+                         */
+                        navController.navigate(EventPath.EventDetails(eventId = event.id!!))
+                    }
+                }
+            }
+        }
     }
 }
 
