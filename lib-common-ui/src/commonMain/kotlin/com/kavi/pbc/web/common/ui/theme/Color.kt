@@ -24,3 +24,6 @@ val LocalThemeAdditionalColors = staticCompositionLocalOf {
         inverseOnBackground = Color(0xffe6e0e9)
     )
 }
+
+val MainWebLight = Color(0xffffffff)
+val MainWebDark = Color(0xfffdf0e6)

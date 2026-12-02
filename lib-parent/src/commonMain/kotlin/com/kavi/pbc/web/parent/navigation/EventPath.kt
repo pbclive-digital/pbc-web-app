@@ -15,4 +15,22 @@ object EventPath {
     data class EventDetails(
         val eventId: String
     )
+
+    @Serializable
+    @SerialName("${ROUTE}/widget/upcoming")
+    data class UpcomingEventWidget(
+        val backgroundMode: String
+    )
+
+    @Serializable
+    @SerialName("${ROUTE}/widget/recurring")
+    data class RecurringEventWidget(
+        val backgroundMode: String
+    )
+
+    @Serializable
+    @SerialName("${ROUTE}/widget/past")
+    data class PastEventWidget(
+        val backgroundMode: String
+    )
 }

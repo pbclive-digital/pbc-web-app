@@ -55,6 +55,7 @@ import com.kavi.pbc.web.dashboard.ui.common.DashboardEventItem
 import com.kavi.pbc.web.dashboard.ui.common.DashboardNewsItem
 import com.kavi.pbc.web.data.news.News
 import com.kavi.pbc.web.parent.extention.openUrl
+import com.kavi.pbc.web.parent.navigation.EventPath
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -216,7 +217,7 @@ private fun DailyQuoteAnimatorComponent(maxHeight: Dp, viewModel: HomeViewModel,
 }
 
 @Composable
-private fun DashboardEventSliderComponent(intervalMillis: Long = 60000L,
+fun DashboardEventSliderComponent(intervalMillis: Long = 60000L,
                                           viewModel: HomeViewModel,
                                           navController: NavController) {
     var currentIndex by remember { mutableIntStateOf(0) }
@@ -240,8 +241,8 @@ private fun DashboardEventSliderComponent(intervalMillis: Long = 60000L,
 
         Box (
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 20.dp, start = 12.dp, end = 12.dp),
+                .fillMaxWidth(),
+                //.padding(top = 20.dp, start = 12.dp, end = 12.dp),
             contentAlignment = Alignment.Center
         ) {
             AnimatedVisibility(
@@ -249,10 +250,15 @@ private fun DashboardEventSliderComponent(intervalMillis: Long = 60000L,
                 enter = fadeIn(),
                 exit = fadeOut()
             ) {
+                val selectedEvent = dashboardEvents[currentIndex]
                 DashboardEventItem(
-                    event = dashboardEvents[currentIndex],
+                    event = selectedEvent,
                     onClick = {
-
+                        /**
+                         * Alternative way to do the same navigation as a path
+                         * navController.navigate("event/event-selected/${event.id}")
+                         */
+                        navController.navigate(EventPath.EventDetails(eventId = selectedEvent.id!!))
                     }
                 )
             }
