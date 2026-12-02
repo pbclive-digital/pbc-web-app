@@ -15,11 +15,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -49,6 +47,7 @@ import com.kavi.pbc.web.common.ui.util.ScreenType
 import com.kavi.pbc.web.common.ui.util.UIUtil
 import com.kavi.pbc.web.event.data.model.EventListUiState
 import com.kavi.pbc.web.event.ui.common.RecurringEventListItem
+import com.kavi.pbc.web.parent.extention.openUrl
 import com.kavi.pbc.web.parent.navigation.EventPath
 import org.jetbrains.compose.resources.stringResource
 import pbcwebapp.ui_event.generated.resources.Res
@@ -192,7 +191,8 @@ fun WebUpcomingEvents(
     modifier: Modifier = Modifier,
     navController: NavController,
     viewModel: EventListViewModel,
-    maxWidth: Dp
+    maxWidth: Dp,
+    isWidget: Boolean = false
 ) {
     val upcomingEventList by viewModel.upcomingEventList.collectAsState()
     val upcomingEventListUiState by viewModel.upcomingEventListUiState.collectAsState()
@@ -238,11 +238,15 @@ fun WebUpcomingEvents(
                     ) {
                         upcomingEventList.forEach { event ->
                             EventItem(screenMaxWidth = maxWidth, event = event, onClick = {
-                                /**
-                                 * Alternative way to do the same navigation as a path
-                                 * navController.navigate("event/event-selected/${event.id}")
-                                 */
-                                navController.navigate(EventPath.EventDetails(eventId = event.id!!))
+                                if (isWidget) {
+                                    openUrl("/#event/event-selected/${event.id}")
+                                } else {
+                                    /**
+                                     * Alternative way to do the same navigation as a path
+                                     * navController.navigate("event/event-selected/${event.id}")
+                                     */
+                                    navController.navigate(EventPath.EventDetails(eventId = event.id!!))
+                                }
                             })
                         }
                     }
@@ -261,7 +265,8 @@ fun WebUpcomingEvents(
 fun WebRecurringEvents(
     modifier: Modifier = Modifier,
     navController: NavController,
-    viewModel: EventListViewModel
+    viewModel: EventListViewModel,
+    isWidget: Boolean = false
 ) {
 
     val recurringEventList by viewModel.recurringEventList.collectAsState()
@@ -303,11 +308,15 @@ fun WebRecurringEvents(
                     ) {
                         recurringEventList.forEachIndexed { index, event ->
                             RecurringEventListItem(event = event) {
-                                /**
-                                 * Alternative way to do the same navigation as a path
-                                 * navController.navigate("event/event-selected/${event.id}")
-                                 */
-                                navController.navigate(EventPath.EventDetails(eventId = event.id!!))
+                                if (isWidget) {
+                                    openUrl("/#event/event-selected/${event.id}")
+                                } else {
+                                    /**
+                                     * Alternative way to do the same navigation as a path
+                                     * navController.navigate("event/event-selected/${event.id}")
+                                     */
+                                    navController.navigate(EventPath.EventDetails(eventId = event.id!!))
+                                }
                             }
                             if (index < recurringEventList.lastIndex) {
                                 HorizontalDivider(
@@ -341,7 +350,8 @@ fun WebRecurringEvents(
 fun WebPastEvents(
     modifier: Modifier = Modifier,
     navController: NavController,
-    viewModel: EventListViewModel
+    viewModel: EventListViewModel,
+    isWidget: Boolean = false
 ) {
     val pastEventList by viewModel.pastEventList.collectAsState()
     val pastEventListUiState by viewModel.pastEventListUiState.collectAsState()
@@ -378,11 +388,15 @@ fun WebPastEvents(
                     ) {
                         pastEventList.forEach { event ->
                             EventListItem(event = event) {
-                                /**
-                                 * Alternative way to do the same navigation as a path
-                                 * navController.navigate("event/event-selected/${event.id}")
-                                 */
-                                navController.navigate(EventPath.EventDetails(eventId = event.id!!))
+                                if (isWidget) {
+                                    openUrl("/#event/event-selected/${event.id}")
+                                } else {
+                                    /**
+                                     * Alternative way to do the same navigation as a path
+                                     * navController.navigate("event/event-selected/${event.id}")
+                                     */
+                                    navController.navigate(EventPath.EventDetails(eventId = event.id!!))
+                                }
                             }
                         }
                     }
@@ -409,7 +423,8 @@ fun WebPastEvents(
 fun PhoneUpcomingEvents(
     viewModel: EventListViewModel,
     navController: NavController,
-    maxWidth: Dp
+    maxWidth: Dp,
+    isWidget: Boolean = false
 ) {
     val upcomingEventList by viewModel.upcomingEventList.collectAsState()
 
@@ -433,11 +448,15 @@ fun PhoneUpcomingEvents(
         ) {
             upcomingEventList.forEach { event ->
                 EventItem(screenMaxWidth = maxWidth, event = event, onClick = {
-                    /**
-                     * Alternative way to do the same navigation as a path
-                     * navController.navigate("event/event-selected/${event.id}")
-                     */
-                    navController.navigate(EventPath.EventDetails(eventId = event.id!!))
+                    if (isWidget) {
+                        openUrl("/#event/event-selected/${event.id}")
+                    } else {
+                        /**
+                         * Alternative way to do the same navigation as a path
+                         * navController.navigate("event/event-selected/${event.id}")
+                         */
+                        navController.navigate(EventPath.EventDetails(eventId = event.id!!))
+                    }
                 })
             }
         }
@@ -447,7 +466,8 @@ fun PhoneUpcomingEvents(
 @Composable
 fun PhoneRecurringEvents(
     viewModel: EventListViewModel,
-    navController: NavController
+    navController: NavController,
+    isWidget: Boolean = false
 ) {
     val recurringEventList by viewModel.recurringEventList.collectAsState()
 
@@ -468,11 +488,15 @@ fun PhoneRecurringEvents(
             Column {
                 recurringEventList.forEachIndexed { index, event ->
                     RecurringEventListItem(event = event) {
-                        /**
-                         * Alternative way to do the same navigation as a path
-                         * navController.navigate("event/event-selected/${event.id}")
-                         */
-                        navController.navigate(EventPath.EventDetails(eventId = event.id!!))
+                        if (isWidget) {
+                            openUrl("/#event/event-selected/${event.id}")
+                        } else {
+                            /**
+                             * Alternative way to do the same navigation as a path
+                             * navController.navigate("event/event-selected/${event.id}")
+                             */
+                            navController.navigate(EventPath.EventDetails(eventId = event.id!!))
+                        }
                     }
                     if (index < recurringEventList.lastIndex) {
                         HorizontalDivider(
@@ -491,7 +515,8 @@ fun PhoneRecurringEvents(
 fun PhonePastEvents(
     viewModel: EventListViewModel,
     navController: NavController,
-    maxWidth: Dp
+    maxWidth: Dp,
+    isWidget: Boolean = false
 ) {
     val pastEventList by viewModel.pastEventList.collectAsState()
 
@@ -520,11 +545,15 @@ fun PhonePastEvents(
             ) {
                 items(pastEventList) { event ->
                     EventListItem(event = event) {
-                        /**
-                         * Alternative way to do the same navigation as a path
-                         * navController.navigate("event/event-selected/${event.id}")
-                         */
-                        navController.navigate(EventPath.EventDetails(eventId = event.id!!))
+                        if (isWidget) {
+                            openUrl("/#event/event-selected/${event.id}")
+                        } else {
+                            /**
+                             * Alternative way to do the same navigation as a path
+                             * navController.navigate("event/event-selected/${event.id}")
+                             */
+                            navController.navigate(EventPath.EventDetails(eventId = event.id!!))
+                        }
                     }
                 }
             }

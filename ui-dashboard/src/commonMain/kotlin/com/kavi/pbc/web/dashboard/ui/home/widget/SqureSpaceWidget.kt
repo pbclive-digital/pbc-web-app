@@ -23,6 +23,11 @@ fun UpcomingOrRecentEventsWidget(navController: NavController, backgroundMode: S
             .background(color = if (backgroundMode == "light") MainWebLight else MainWebDark),
         contentAlignment = Alignment.Center
     ) {
-        DashboardEventSliderComponent(viewModel = viewModel, navController =  navController, intervalMillis = 6000)
+        DashboardEventSliderComponent(
+            viewModel = viewModel,
+            navController =  navController,
+            intervalMillis = 6000,
+            isWidget = true
+        )
     }
 }

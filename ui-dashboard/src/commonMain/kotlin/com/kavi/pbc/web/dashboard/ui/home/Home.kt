@@ -40,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -218,8 +219,9 @@ private fun DailyQuoteAnimatorComponent(maxHeight: Dp, viewModel: HomeViewModel,
 
 @Composable
 fun DashboardEventSliderComponent(intervalMillis: Long = 60000L,
-                                          viewModel: HomeViewModel,
-                                          navController: NavController) {
+                                  viewModel: HomeViewModel,
+                                  navController: NavController,
+                                  isWidget: Boolean = false) {
     var currentIndex by remember { mutableIntStateOf(0) }
     var visible by remember { mutableStateOf(true) }
 
@@ -254,11 +256,15 @@ fun DashboardEventSliderComponent(intervalMillis: Long = 60000L,
                 DashboardEventItem(
                     event = selectedEvent,
                     onClick = {
-                        /**
-                         * Alternative way to do the same navigation as a path
-                         * navController.navigate("event/event-selected/${event.id}")
-                         */
-                        navController.navigate(EventPath.EventDetails(eventId = selectedEvent.id!!))
+                        if (isWidget) {
+                            openUrl("/#event/event-selected/${selectedEvent.id}")
+                        } else {
+                            /**
+                             * Alternative way to do the same navigation as a path
+                             * navController.navigate("event/event-selected/${event.id}")
+                             */
+                            navController.navigate(EventPath.EventDetails(eventId = selectedEvent.id!!))
+                        }
                     }
                 )
             }

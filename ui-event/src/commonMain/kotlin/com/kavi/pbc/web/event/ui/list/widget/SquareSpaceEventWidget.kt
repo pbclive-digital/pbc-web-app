@@ -52,12 +52,14 @@ fun UpcomingEventWidget(navController: NavController, backgroundMode: String = "
             ScreenType.PHONE -> PhoneUpcomingEvents(
                 navController = navController,
                 viewModel = viewModel,
-                maxWidth = maxWidth
+                maxWidth = maxWidth,
+                isWidget = true
             )
             ScreenType.TABLET, ScreenType.COMPUTER -> WebUpcomingEvents(
                 navController = navController,
                 viewModel = viewModel,
-                maxWidth = maxWidth
+                maxWidth = maxWidth,
+                isWidget = true
             )
         }
     }
@@ -83,11 +85,13 @@ fun RecurringEventWidget(navController: NavController, backgroundMode: String = 
         when (UIUtil.screenType(maxWidth)) {
             ScreenType.PHONE -> PhoneRecurringEvents(
                 navController = navController,
-                viewModel = viewModel
+                viewModel = viewModel,
+                isWidget = true
             )
             ScreenType.TABLET, ScreenType.COMPUTER -> WebRecurringEvents(
                 navController = navController,
                 viewModel = viewModel,
+                isWidget = true
             )
         }
     }
@@ -111,11 +115,13 @@ fun PastEventWidget(navController: NavController, backgroundMode: String = "ligh
             ScreenType.PHONE -> PhonePastEvents(
                 navController = navController,
                 viewModel = viewModel,
-                maxWidth = maxWidth
+                maxWidth = maxWidth,
+                isWidget = true
             )
             ScreenType.TABLET, ScreenType.COMPUTER -> WebPastEvents(
                 navController = navController,
-                viewModel = viewModel
+                viewModel = viewModel,
+                isWidget = true
             )
         }
     }
