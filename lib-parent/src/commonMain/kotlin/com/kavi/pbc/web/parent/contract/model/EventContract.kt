@@ -11,4 +11,7 @@ interface EventContract: CommonContract {
 
     @Composable
     fun GetEventAdminUI(navController: NavController)
+
+    @Composable
+    fun GetRecurringEventWidget(navController: NavController, backgroundMode: String)
 }
