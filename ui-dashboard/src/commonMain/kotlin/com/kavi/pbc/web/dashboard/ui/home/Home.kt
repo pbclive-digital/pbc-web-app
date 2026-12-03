@@ -244,7 +244,6 @@ fun DashboardEventSliderComponent(intervalMillis: Long = 60000L,
         Box (
             modifier = Modifier
                 .fillMaxWidth(),
-                //.padding(top = 20.dp, start = 12.dp, end = 12.dp),
             contentAlignment = Alignment.Center
         ) {
             AnimatedVisibility(

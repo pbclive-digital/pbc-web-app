@@ -76,7 +76,6 @@ fun RecurringEventWidget(navController: NavController, backgroundMode: String = 
 
     BoxWithConstraints(
         modifier = Modifier
-            .fillMaxSize()
             .background(color = if (backgroundMode == "light") MainWebLight else MainWebDark),
         contentAlignment = Alignment.Center
     ) {

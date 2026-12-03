@@ -174,6 +174,7 @@ private fun EventListWebUI(viewModel: EventListViewModel, navController: NavCont
         ) {
             // This is for recurring events (weekly/monthly)
             WebRecurringEvents(
+                modifier = Modifier.padding(top = 12.dp),
                 navController = navController,
                 viewModel = viewModel,
             )
@@ -274,7 +275,6 @@ fun WebRecurringEvents(
 
     Column (
         modifier = modifier
-            .padding(top = 12.dp)
     ) {
         Text(
             modifier = Modifier
