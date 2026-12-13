@@ -88,6 +88,9 @@ fun UpcomingOrRecentEventsWidget(navController: NavController, backgroundMode: S
                                 isWidget = true
                             )
                         }
+
+                        ContractServiceLocator.locate(EventContract::class)
+                            .GetRecurringEventWidget(navController = navController, backgroundMode = backgroundMode)
                     }
                 }
             }
