@@ -254,6 +254,7 @@ fun DashboardEventSliderComponent(intervalMillis: Long = 60000L,
                 val selectedEvent = dashboardEvents[currentIndex]
                 DashboardEventItem(
                     event = selectedEvent,
+                    isOnWidget = isWidget,
                     onClick = {
                         if (isWidget) {
                             openUrl("/#event/event-selected/${selectedEvent.id}")

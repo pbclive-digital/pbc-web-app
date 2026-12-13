@@ -33,14 +33,13 @@ import coil3.request.crossfade
 import com.kavi.pbc.web.common.ui.theme.LocalThemeAdditionalColors
 import com.kavi.pbc.web.common.ui.theme.PBCFontFamily
 import com.kavi.pbc.web.data.event.Event
-import com.kavi.pbc.web.parent.navigation.EventPath
 import org.jetbrains.compose.resources.painterResource
 import pbcwebapp.ui_dashboard.generated.resources.Res
 import pbcwebapp.ui_dashboard.generated.resources.dashboard_image_pbc
 
 @Suppress("COMPOSE_APPLIER_CALL_MISMATCH")
 @Composable
-fun DashboardEventItem(modifier: Modifier = Modifier, event: Event, onClick: () -> Unit) {
+fun DashboardEventItem(modifier: Modifier = Modifier, event: Event, isOnWidget: Boolean = false, onClick: () -> Unit) {
     val themeAdditionalColors = LocalThemeAdditionalColors.current
 
     BoxWithConstraints (
@@ -48,7 +47,7 @@ fun DashboardEventItem(modifier: Modifier = Modifier, event: Event, onClick: () 
             .padding(8.dp)
     ) {
         val screenWidth = this.maxWidth
-        val cardSize = (screenWidth.value * 0.6).dp
+        val cardSize = if (isOnWidget) (screenWidth.value * 0.8).dp else (screenWidth.value * 0.6).dp
 
         Card(
             modifier = Modifier
